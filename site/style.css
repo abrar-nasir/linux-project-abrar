@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rubik+Wet+Paint&family=Inter:wght@400;500&display=swap');
+:root{--bg:#050505;--panel:#111;--fire:#ff4d00;--amber:#ff8a1f;--blood:#c1121f;--steel:#b8bec6;--text:#f4f4f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);min-height:100vh;position:relative;overflow-x:hidden;
+background:radial-gradient(ellipse at 50% 120%,rgba(255,77,0,.5),transparent 60%),radial-gradient(ellipse at 0% 0%,rgba(193,18,31,.3),transparent 50%),radial-gradient(ellipse at 100% 20%,rgba(255,138,31,.1),transparent 45%),var(--bg)}
+body.has-cur,body.has-cur *{cursor:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='2'%3E%3Cpath d='M0 90L110 130L150 210L260 240L290 330M150 210L120 300M110 130L190 90M600 380L490 400L440 480L330 500L300 600M440 480L470 560'/%3E%3C/svg%3E")}
+html::before{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.08;animation:grain .5s steps(4) infinite;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}}
+html::after{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;
+background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.75)),repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main,footer{position:relative;z-index:1}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--blood),var(--fire),#ffd000);box-shadow:0 0 14px var(--fire)}
+#flash{position:fixed;inset:0;z-index:58;pointer-events:none;background:rgba(255,120,40,.18);opacity:0;transition:opacity .08s}
+#flash.on{opacity:1}
+#cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:80;border-radius:50%}
+#cur{width:6px;height:6px;background:#fff;box-shadow:0 0 10px var(--fire);margin:-3px 0 0 -3px}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--fire);box-shadow:0 0 18px rgba(255,77,0,.6),inset 0 0 12px rgba(255,77,0,.3);transition:width .2s,height .2s,margin .2s,background .2s}
+#ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,77,0,.12)}
+#boot{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center;font-family:"Black Ops One",monospace;color:var(--fire)}
+#boot.done{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1)}
+.bt{width:min(520px,88vw)}
+.bt pre{margin:0 0 18px;min-height:150px;font:inherit;font-size:.95rem;line-height:1.7;letter-spacing:2px;text-shadow:0 0 10px var(--fire);white-space:pre-wrap}
+.bb{height:8px;border:1px solid var(--fire);box-shadow:0 0 16px rgba(255,77,0,.5)}
+.bb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--amber))}
+.bt b{display:block;text-align:right;margin-top:8px;font-weight:400;letter-spacing:3px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:14px;background:rgba(5,5,5,.85);backdrop-filter:blur(8px);border-bottom:3px solid var(--fire);box-shadow:0 0 30px rgba(255,77,0,.45)}
+nav a{font-family:"Black Ops One",Impact,sans-serif;color:var(--steel);text-decoration:none;text-transform:uppercase;letter-spacing:3px;padding:8px 20px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.2s}
+nav a:hover{background:#2a1210;color:#fff;letter-spacing:4px}
+nav a.active{background:var(--blood);color:#fff;box-shadow:0 0 20px var(--blood)}
+main{max-width:1000px;margin:0 auto;padding:40px 20px 20px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;min-height:72vh}
+.hero img{width:100%;max-width:360px;justify-self:center;animation:float 4s ease-in-out infinite,pulse 2.5s ease-in-out infinite;transition:translate .25s ease-out}
+@keyframes float{50%{transform:translateY(-18px) rotate(1.5deg)}}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 22px rgba(255,77,0,.55))}50%{filter:drop-shadow(0 0 44px rgba(255,77,0,.95))}}
+.eyebrow{font-family:"Black Ops One",Impact,sans-serif;color:var(--fire);letter-spacing:6px;text-transform:uppercase}
+h1{position:relative;font-family:"Rubik Wet Paint",Impact,sans-serif;font-weight:400;font-size:clamp(2.8rem,8vw,5.5rem);line-height:1.05;margin:8px 0;text-transform:uppercase;color:#fff;
+text-shadow:0 0 8px #ff4d00,0 0 26px #c1121f,4px 4px 0 #000;animation:glitch 3.5s infinite}
+h1::before,h1::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;text-shadow:none;mix-blend-mode:screen}
+h1::before{color:#ff1e2d;animation:sliceA 2.8s infinite steps(1)}
+h1::after{color:#ffb000;animation:sliceB 3.3s infinite steps(1)}
+@keyframes glitch{0%,90%,100%{transform:none}92%{transform:translate(-6px,2px) skewX(-8deg)}94%{transform:translate(6px,-2px) skewX(8deg)}96%{transform:translate(-3px,0)}}
+@keyframes sliceA{0%,88%,100%{clip-path:inset(0 0 100% 0);translate:0}90%{clip-path:inset(12% 0 62% 0);translate:-8px 0}93%{clip-path:inset(55% 0 20% 0);translate:7px 0}96%{clip-path:inset(30% 0 45% 0);translate:-5px 0}}
+@keyframes sliceB{0%,85%,100%{clip-path:inset(0 0 100% 0);translate:0}87%{clip-path:inset(70% 0 8% 0);translate:9px 0}91%{clip-path:inset(5% 0 80% 0);translate:-9px 0}95%{clip-path:inset(42% 0 33% 0);translate:6px 0}}
+.role{font-family:"Black Ops One",Impact,sans-serif;font-size:1.6rem;color:#ff7a1a;text-shadow:0 0 14px #c1121f;min-height:2rem;text-transform:uppercase}
+.role::after{content:"_";color:#fff;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead,.card p,.card li{line-height:1.75;color:#c4c4c4}
+.btn{display:inline-block;margin:16px 10px 0 0;padding:14px 30px;font-family:"Black Ops One",Impact,sans-serif;text-decoration:none;text-transform:uppercase;letter-spacing:3px;color:#fff;background:linear-gradient(90deg,var(--blood),var(--fire));clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:.2s}
+.btn:hover{transform:scale(1.08);filter:brightness(1.3);letter-spacing:4px}
+.btn.alt{background:#2b2f36}
+h2{font-family:"Black Ops One",Impact,sans-serif;font-weight:400;margin:44px 0 16px;padding-left:16px;text-transform:uppercase;letter-spacing:4px;border-left:10px solid var(--fire);text-shadow:0 0 14px rgba(255,77,0,.8)}
+h2.page{font-size:2.4rem}
+.card{position:relative;background:linear-gradient(135deg,#1a1a1a,var(--panel));border-top:3px solid var(--blood);padding:22px 26px;margin:16px 0;
+clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));
+transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:-50%;width:50%;height:3px;background:linear-gradient(90deg,transparent,#ffd000,transparent);opacity:0}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,110,30,.22),transparent 65%)}
+.card:hover{border-top-color:var(--fire);background:linear-gradient(135deg,#221410,#140c0a)}
+.card:hover::after{opacity:1}
+.card:hover::before{opacity:1;animation:scan 1.1s linear infinite}
+@keyframes scan{to{left:100%}}
+.card h3{margin:0 0 6px;font-family:"Black Ops One",Impact,sans-serif;font-weight:400;color:var(--fire);text-transform:uppercase;text-shadow:0 0 10px rgba(255,77,0,.5)}
+.meta{color:var(--steel);font-size:.9rem}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.chips li{padding:10px 24px;font-family:"Black Ops One",Impact,sans-serif;background:#1a1a1a;border-bottom:3px solid var(--fire);text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.chips li:hover{background:var(--blood);box-shadow:0 0 20px var(--blood)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.grid .card{margin:0}
+a{color:var(--fire)}
+footer{text-align:center;color:#777;padding:34px 10px}
+body.hit main{animation:quake .35s}
+@keyframes quake{20%{transform:translate(-6px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,3px)}}
+.reveal{opacity:0;translate:0 34px;filter:blur(8px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1),filter .8s,transform .2s ease-out,background .2s,letter-spacing .2s}
+.reveal.show{opacity:1;translate:0 0;filter:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero img{max-width:240px;order:-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none;filter:none}}

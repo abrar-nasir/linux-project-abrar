@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<style>
+@keyframes eye{0%,100%{opacity:1}45%,55%{opacity:.25}}
+@keyframes dash{to{stroke-dashoffset:-60}}
+.e{animation:eye 2.6s infinite}
+.h{stroke-dasharray:30 30;animation:dash 2s linear infinite}
+</style>
+<polygon points="120,4 220,62 220,178 120,236 20,178 20,62" fill="#111" stroke="#ff4d00" stroke-width="5"/>
+<polygon class="h" points="120,12 212,66 212,174 120,228 28,174 28,66" fill="none" stroke="#ffb000" stroke-width="2"/>
+<polygon points="50,40 92,82 120,72 148,82 190,40 184,118 202,138 156,168 120,212 84,168 38,138 56,118" fill="#8d949e"/>
+<polygon points="50,40 92,82 62,108" fill="#4a5058"/><polygon points="190,40 148,82 178,108" fill="#4a5058"/>
+<polygon points="120,72 138,130 120,180 102,130" fill="#d5d9df"/>
+<polygon class="e" points="68,118 106,130 96,142 76,136" fill="#ff4d00"/><polygon class="e" points="172,118 134,130 144,142 164,136" fill="#ff4d00"/>
+<polygon points="102,180 138,180 120,198" fill="#070707"/>
+<path d="M176 56 L160 100 L172 104 L150 150" fill="none" stroke="#c1121f" stroke-width="5"/>
+</svg>
